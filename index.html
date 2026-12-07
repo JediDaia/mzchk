@@ -31,17 +31,17 @@
     <!-- ============ ЧАТ ============ -->
     <main id="view-chat" class="view view-chat" role="tabpanel" aria-labelledby="tab-chat">
       <div class="transcript" id="transcript" aria-live="polite">
-        <div class="empty-state" id="empty-state">
-          <p class="empty-tag">Brand × AI × Finance</p>
-          <h1 class="empty-title">Привет, я Евгений.</h1>
-          <p class="empty-lead">Расскажите, какая у вас задача — разберём на&nbsp;моём&nbsp;опыте.</p>
+        <div class="empty-state welcome" id="empty-state">
+          <div class="welcome-photo"><img src="assets/img/photo-3-avatar.webp" alt="Евгений Музычук" width="480" height="480" /></div>
+          <p class="welcome-name">Евгений Музычук</p>
+          <h1 class="welcome-headline">Brand × AI × Finance Strategist</h1>
+          <p class="welcome-intro">В Garage Eight я с нуля построил SMM-отдел и внедрил систему ИИ-агентов, которая освободила 20% времени менеджеров. Среди моих кейсов — кампания Apple Music × Скриптонит с охватом 300&nbsp;млн.</p>
+          <p class="welcome-how">Я помогаю с ИИ-отделом маркетинга, Backstage Audit и консалтингом «бренд + ИИ». Это ИИ на моём опыте: спросите о маркетинге, бренде или&nbsp;ИИ — отвечу и предложу решение.</p>
           <div class="chips chips-problems" id="problem-chips">
-            <button type="button" class="chip" data-problem="sales">Низкие продажи</button>
-            <button type="button" class="chip" data-problem="conversion">Низкая конверсия</button>
-            <button type="button" class="chip" data-problem="brand">Мой бренд не знают</button>
-            <button type="button" class="chip" data-problem="launch">Запускаю продукт</button>
-            <button type="button" class="chip" data-problem="smm">Не понимаю, что с соцсетями</button>
-            <button type="button" class="chip" data-problem="start">Не знаю, с чего начать</button>
+            <button type="button" class="chip" data-starter="smm-time">SMM съедает моё время</button>
+            <button type="button" class="chip" data-starter="payoff">Не понимаю, окупается ли маркетинг</button>
+            <button type="button" class="chip" data-starter="ai">Хочу внедрить ИИ в маркетинг</button>
+            <button type="button" class="chip" data-starter="brand-weak">Бренд выглядит слабо</button>
           </div>
         </div>
       </div>
@@ -451,7 +451,25 @@
         <p class="wheel-hint" aria-hidden="true">Выберите сектор колеса</p>
       </section>
 
-      <!-- 2. Кейсы -->
+      <!-- 2. Обо мне -->
+      <section class="about" id="sec-about" aria-labelledby="about-title">
+        <div class="about-copy">
+          <p class="kicker">Обо мне</p>
+          <h2 class="about-title" id="about-title">Евгений<br />Музычук</h2>
+          <p>Я <strong>Brand × AI × Finance Strategist</strong>. Строю бренды и маркетинг, в котором ИИ работает как часть команды.</p>
+          <p>В Garage Eight я с нуля построил SMM-отдел: охват вырос в&nbsp;4&nbsp;раза за квартал, CPM снизился в&nbsp;7&nbsp;раз, а система ИИ-агентов освободила 20% времени менеджеров.</p>
+          <p>Среди моих кейсов — Apple Music × Скриптонит с охватом 300&nbsp;млн, музыкальный лейбл, выросший с нуля до 1&nbsp;млн подписчиков, IC3PEAK с ROAS 400% и Project Hive с продажами на $1&nbsp;млн.</p>
+          <p class="about-loc"><span>—</span> Санкт-Петербург</p>
+          <button type="button" class="btn-primary about-cta" id="btn-about-chat">Задать вопрос моему ИИ <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="about-grid">
+          <figure class="aph aph-main"><img src="assets/img/photo-4-bw.webp" alt="Евгений Музычук среди снежных елей" loading="lazy" /></figure>
+          <figure class="aph"><img src="assets/img/photo-3-bw.webp" alt="Евгений Музычук на диване с собакой" loading="lazy" style="object-position: 50% 45%" /></figure>
+          <figure class="aph"><img src="assets/img/photo-5-bw.webp" alt="Евгений Музычук в офисном кресле с ноутбуком" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <!-- 3. Кейсы -->
       <section class="port" id="sec-port" aria-labelledby="port-title">
         <div class="wrap">
           <p class="kicker" id="port-title">Кейсы</p>
@@ -515,7 +533,7 @@
         </div>
       </section>
 
-      <!-- 3. Агенты -->
+      <!-- 4. Агенты -->
       <section class="agents" id="sec-agents" aria-labelledby="agents-title">
         <div class="wrap agents-grid">
           <div class="agents-copy">
@@ -543,7 +561,7 @@
         </div>
       </section>
 
-      <!-- 4. Контакты -->
+      <!-- 5. Контакты -->
       <footer class="contacts" id="contacts">
         <div class="wrap contacts-row">
           <a href="https://t.me/mzchkcom" target="_blank" rel="noopener"><span class="contact-label">Telegram</span><span class="contact-value">t.me/mzchkcom</span></a>
@@ -552,14 +570,6 @@
         </div>
       </footer>
     </main>
-  </div>
-
-  <div class="modal" id="modal" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">×</button>
-      <div id="modal-body"></div>
-    </div>
   </div>
 
   <script src="js/data.js"></script>

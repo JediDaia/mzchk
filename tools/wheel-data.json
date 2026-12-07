@@ -1,0 +1,746 @@
+{
+  "meta": {
+    "title": "Brand ecosystem wheel",
+    "centre_en": "Your Brand",
+    "centre_ru_primary": "ЕМ",
+    "centre_ru_secondary": "Евгений Музычук",
+    "source_visible": "TikTok frames of Eugene Healey / Brand/Culture, brand.ai wheel",
+    "source_official": "https://brand.ai/blog/post/brand-engineers-the-role-that-didn-t-exist-until-now/",
+    "official_image": "https://cdn.sanity.io/images/3zwn2ers/fullsite/85b85a8b6c24aed037bfb7fab3060eb2c3fbf856-2160x1614.png",
+    "slice_count": 81,
+    "start_angle_deg": 1.11,
+    "angle_convention": "0=12 o'clock, clockwise",
+    "radii": {
+      "center": 0.18782544011901808,
+      "dept": 0.4469377634515249,
+      "sub": 0.7339449541284403,
+      "outer": 1.0
+    },
+    "hidden_in_video_recovered_from_official": [
+      {
+        "ring": 3,
+        "en": "Thought Leadership",
+        "path": "marketing/public-relations/Thought Leadership",
+        "note": "Partial 'Th…' visible in frames; full label from official graphic."
+      },
+      {
+        "ring": 3,
+        "en": "Annual Reports",
+        "path": "corporate/finance/Annual Reports",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Earnings Releases",
+        "path": "corporate/finance/Earnings Releases",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "ESG Specifics",
+        "path": "corporate/finance/ESG Specifics",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Investor Relations",
+        "path": "corporate/finance/Investor Relations",
+        "note": null
+      },
+      {
+        "ring": 2,
+        "en": "HR",
+        "path": "corporate/hr"
+      },
+      {
+        "ring": 3,
+        "en": "Employer Branding",
+        "path": "corporate/hr/Employer Branding",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Internal Comms",
+        "path": "corporate/hr/Internal Comms",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Recruiting",
+        "path": "corporate/hr/Recruiting",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Culture Initiatives",
+        "path": "corporate/hr/Culture Initiatives",
+        "note": null
+      },
+      {
+        "ring": 2,
+        "en": "Legal",
+        "path": "corporate/legal"
+      },
+      {
+        "ring": 3,
+        "en": "Policies & Resources",
+        "path": "corporate/legal/Policies & Resources",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Compliance",
+        "path": "corporate/legal/Compliance",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Contracts",
+        "path": "corporate/legal/Contracts",
+        "note": null
+      },
+      {
+        "ring": 2,
+        "en": "IT",
+        "path": "corporate/it"
+      },
+      {
+        "ring": 3,
+        "en": "Data Governance",
+        "path": "corporate/it/Data Governance",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Tech Innovation",
+        "path": "corporate/it/Tech Innovation",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Digital Infrastructure",
+        "path": "corporate/it/Digital Infrastructure",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Online Marketplaces",
+        "path": "sales/e-commerce/Online Marketplaces",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Social Commerce",
+        "path": "sales/e-commerce/Social Commerce",
+        "note": null
+      },
+      {
+        "ring": 3,
+        "en": "Mobile App",
+        "path": "sales/e-commerce/Mobile App",
+        "note": "Tops of 'M…' visible in frames."
+      }
+    ]
+  },
+  "departments": [
+    {
+      "id": "emerging",
+      "en": "Emerging",
+      "ru": "Новое",
+      "functions": [
+        {
+          "id": "metaverse",
+          "en": "Metaverse",
+          "ru": "Метавселенная",
+          "touchpoints": [
+            {
+              "en": "Virtual Worlds",
+              "ru": "Виртуальные миры"
+            },
+            {
+              "en": "Gaming Integrations",
+              "ru": "Игровые интеграции"
+            },
+            {
+              "en": "NFTs/Digital Assets",
+              "ru": "NFT / цифровые активы"
+            }
+          ],
+          "_i0": 0,
+          "_n": 3
+        },
+        {
+          "id": "voice-audio",
+          "en": "Voice/Audio",
+          "ru": "Голос / аудио",
+          "touchpoints": [
+            {
+              "en": "Voice Assistants",
+              "ru": "Голосовые ассистенты"
+            },
+            {
+              "en": "Podcasts",
+              "ru": "Подкасты"
+            },
+            {
+              "en": "Audio Branding",
+              "ru": "Аудио-бренд"
+            }
+          ],
+          "_i0": 3,
+          "_n": 3
+        },
+        {
+          "id": "ai-touchpoints",
+          "en": "AI Touchpoints",
+          "ru": "ИИ-контакты",
+          "touchpoints": [
+            {
+              "en": "Personalization AI",
+              "ru": "ИИ-персонализация"
+            },
+            {
+              "en": "Predictive Experiences",
+              "ru": "Предиктивный опыт"
+            },
+            {
+              "en": "Generative Content",
+              "ru": "Генеративный контент"
+            }
+          ],
+          "_i0": 6,
+          "_n": 3
+        }
+      ],
+      "_i0": 0,
+      "_n": 9
+    },
+    {
+      "id": "marketing",
+      "en": "Marketing",
+      "ru": "Маркетинг",
+      "functions": [
+        {
+          "id": "digital-marketing",
+          "en": "Digital Marketing",
+          "ru": "Диджитал",
+          "touchpoints": [
+            {
+              "en": "Social Media",
+              "ru": "Соцсети"
+            },
+            {
+              "en": "Content Marketing",
+              "ru": "Контент-маркетинг"
+            },
+            {
+              "en": "SEO/SEM",
+              "ru": "SEO/SEM"
+            },
+            {
+              "en": "Email Automation",
+              "ru": "Email-автоматизация"
+            },
+            {
+              "en": "Marketing Analytics",
+              "ru": "Маркетинг-аналитика"
+            },
+            {
+              "en": "Influencer Strategy",
+              "ru": "Инфлюенс-стратегия"
+            }
+          ],
+          "_i0": 9,
+          "_n": 6
+        },
+        {
+          "id": "advertising",
+          "en": "Advertising",
+          "ru": "Реклама",
+          "touchpoints": [
+            {
+              "en": "Digital Ads",
+              "ru": "Цифровая реклама"
+            },
+            {
+              "en": "Programmatic",
+              "ru": "Программатик"
+            },
+            {
+              "en": "Native Content",
+              "ru": "Натив"
+            },
+            {
+              "en": "Video Strategy",
+              "ru": "Видеостратегия"
+            },
+            {
+              "en": "Audio/Podcast",
+              "ru": "Аудио/подкаст"
+            },
+            {
+              "en": "Events",
+              "ru": "Ивенты"
+            }
+          ],
+          "_i0": 15,
+          "_n": 6
+        },
+        {
+          "id": "experiential",
+          "en": "Experiential",
+          "ru": "Экспириенс",
+          "touchpoints": [
+            {
+              "en": "Virtual Events",
+              "ru": "Виртуальные ивенты"
+            },
+            {
+              "en": "Trade Shows",
+              "ru": "Выставки"
+            },
+            {
+              "en": "AR/VR Experiences",
+              "ru": "AR/VR-опыт"
+            },
+            {
+              "en": "Activations",
+              "ru": "Активации"
+            }
+          ],
+          "_i0": 21,
+          "_n": 4
+        },
+        {
+          "id": "brand-assets",
+          "en": "Brand Assets",
+          "ru": "Бренд-активы",
+          "touchpoints": [
+            {
+              "en": "Design System",
+              "ru": "Дизайн-система"
+            },
+            {
+              "en": "Visual Identity",
+              "ru": "Айдентика"
+            },
+            {
+              "en": "Brand Guidelines",
+              "ru": "Гайдлайны"
+            },
+            {
+              "en": "Photography/Video",
+              "ru": "Фото/видео"
+            },
+            {
+              "en": "Tone of Voice",
+              "ru": "Тон коммуникации"
+            }
+          ],
+          "_i0": 25,
+          "_n": 5
+        },
+        {
+          "id": "public-relations",
+          "en": "Public Relations",
+          "ru": "PR",
+          "touchpoints": [
+            {
+              "en": "Media Relations",
+              "ru": "Медиарилейшнз"
+            },
+            {
+              "en": "Digital Newsroom",
+              "ru": "Ньюсрум"
+            },
+            {
+              "en": "Crisis Management",
+              "ru": "Антикризис"
+            },
+            {
+              "en": "Thought Leadership",
+              "ru": "Экспертность",
+              "hidden_in_video": true,
+              "note": "Partial 'Th…' visible in frames; full label from official graphic."
+            }
+          ],
+          "_i0": 30,
+          "_n": 4
+        }
+      ],
+      "_i0": 9,
+      "_n": 25
+    },
+    {
+      "id": "corporate",
+      "en": "Corporate",
+      "ru": "Корпоративное",
+      "functions": [
+        {
+          "id": "finance",
+          "en": "Finance",
+          "ru": "Финансы",
+          "touchpoints": [
+            {
+              "en": "Annual Reports",
+              "ru": "Годовые отчёты",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Earnings Releases",
+              "ru": "Отчёты о прибыли",
+              "hidden_in_video": true
+            },
+            {
+              "en": "ESG Specifics",
+              "ru": "ESG",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Investor Relations",
+              "ru": "IR",
+              "hidden_in_video": true
+            }
+          ],
+          "_i0": 34,
+          "_n": 4
+        },
+        {
+          "id": "hr",
+          "en": "HR",
+          "ru": "HR",
+          "hidden_in_video": true,
+          "touchpoints": [
+            {
+              "en": "Employer Branding",
+              "ru": "HR-бренд",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Internal Comms",
+              "ru": "Внутренние коммуникации",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Recruiting",
+              "ru": "Рекрутинг",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Culture Initiatives",
+              "ru": "Культура",
+              "hidden_in_video": true
+            }
+          ],
+          "_i0": 38,
+          "_n": 4
+        },
+        {
+          "id": "legal",
+          "en": "Legal",
+          "ru": "Юридическое",
+          "hidden_in_video": true,
+          "touchpoints": [
+            {
+              "en": "Policies & Resources",
+              "ru": "Политики",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Compliance",
+              "ru": "Комплаенс",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Contracts",
+              "ru": "Договоры",
+              "hidden_in_video": true
+            }
+          ],
+          "_i0": 42,
+          "_n": 3
+        },
+        {
+          "id": "it",
+          "en": "IT",
+          "ru": "IT",
+          "hidden_in_video": true,
+          "touchpoints": [
+            {
+              "en": "Data Governance",
+              "ru": "Управление данными",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Tech Innovation",
+              "ru": "Техинновации",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Digital Infrastructure",
+              "ru": "Цифровая инфраструктура",
+              "hidden_in_video": true
+            }
+          ],
+          "_i0": 45,
+          "_n": 3
+        }
+      ],
+      "_i0": 34,
+      "_n": 14
+    },
+    {
+      "id": "sales",
+      "en": "Sales",
+      "ru": "Продажи",
+      "functions": [
+        {
+          "id": "e-commerce",
+          "en": "E-Commerce",
+          "ru": "E-commerce",
+          "touchpoints": [
+            {
+              "en": "Online Marketplaces",
+              "ru": "Маркетплейсы",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Social Commerce",
+              "ru": "Социальная коммерция",
+              "hidden_in_video": true
+            },
+            {
+              "en": "Mobile App",
+              "ru": "Приложение",
+              "hidden_in_video": true,
+              "note": "Tops of 'M…' visible in frames."
+            },
+            {
+              "en": "Website UX",
+              "ru": "UX сайта"
+            }
+          ],
+          "_i0": 48,
+          "_n": 4
+        },
+        {
+          "id": "direct-sales",
+          "en": "Direct Sales",
+          "ru": "Прямые продажи",
+          "touchpoints": [
+            {
+              "en": "Sales Enablement",
+              "ru": "Поддержка продаж"
+            },
+            {
+              "en": "CRM Touchpoints",
+              "ru": "CRM-точки"
+            }
+          ],
+          "_i0": 52,
+          "_n": 2
+        },
+        {
+          "id": "retail",
+          "en": "Retail",
+          "ru": "Ритейл",
+          "touchpoints": [
+            {
+              "en": "Sales Presentations",
+              "ru": "Презентации"
+            },
+            {
+              "en": "Store Experience",
+              "ru": "Опыт в магазине"
+            },
+            {
+              "en": "Visual Merchandising",
+              "ru": "Визуальный мерч"
+            },
+            {
+              "en": "POS Materials",
+              "ru": "POS-материалы"
+            }
+          ],
+          "_i0": 54,
+          "_n": 4
+        },
+        {
+          "id": "wholesale",
+          "en": "Wholesale",
+          "ru": "Опт",
+          "touchpoints": [
+            {
+              "en": "Distributor Relations",
+              "ru": "Дистрибьюторы"
+            },
+            {
+              "en": "Partner Marketing",
+              "ru": "Партнёрский маркетинг"
+            },
+            {
+              "en": "Trade Programs",
+              "ru": "Трейд-программы"
+            }
+          ],
+          "_i0": 58,
+          "_n": 3
+        }
+      ],
+      "_i0": 48,
+      "_n": 13
+    },
+    {
+      "id": "cx",
+      "en": "CX",
+      "ru": "CX",
+      "functions": [
+        {
+          "id": "customer-service",
+          "en": "Customer Service",
+          "ru": "Поддержка",
+          "touchpoints": [
+            {
+              "en": "Support Channels",
+              "ru": "Каналы поддержки"
+            },
+            {
+              "en": "AI Chatbots",
+              "ru": "ИИ-чатботы"
+            },
+            {
+              "en": "Social Care",
+              "ru": "Поддержка в соцсетях"
+            }
+          ],
+          "_i0": 61,
+          "_n": 3
+        },
+        {
+          "id": "digital-experience",
+          "en": "Digital Experience",
+          "ru": "Цифровой опыт",
+          "touchpoints": [
+            {
+              "en": "Website",
+              "ru": "Сайт"
+            },
+            {
+              "en": "Mobile App",
+              "ru": "Приложение"
+            },
+            {
+              "en": "Voice Interfaces",
+              "ru": "Голосовые интерфейсы"
+            },
+            {
+              "en": "Digital Products",
+              "ru": "Цифровые продукты"
+            }
+          ],
+          "_i0": 64,
+          "_n": 4
+        },
+        {
+          "id": "loyalty",
+          "en": "Loyalty",
+          "ru": "Лояльность",
+          "touchpoints": [
+            {
+              "en": "Rewards",
+              "ru": "Бонусы"
+            },
+            {
+              "en": "Membership Programs",
+              "ru": "Программы членства"
+            },
+            {
+              "en": "CRM Communications",
+              "ru": "CRM-коммуникации"
+            },
+            {
+              "en": "Community Building",
+              "ru": "Комьюнити"
+            }
+          ],
+          "_i0": 68,
+          "_n": 4
+        }
+      ],
+      "_i0": 61,
+      "_n": 11
+    },
+    {
+      "id": "product",
+      "en": "Product",
+      "ru": "Продукт",
+      "functions": [
+        {
+          "id": "rnd",
+          "en": "R&D",
+          "ru": "R&D",
+          "touchpoints": [
+            {
+              "en": "Product Innovation",
+              "ru": "Продуктовые инновации"
+            },
+            {
+              "en": "Sustainability Focus",
+              "ru": "Устойчивость"
+            }
+          ],
+          "_i0": 72,
+          "_n": 2
+        },
+        {
+          "id": "design",
+          "en": "Design",
+          "ru": "Дизайн",
+          "touchpoints": [
+            {
+              "en": "Patents/IP",
+              "ru": "Патенты / IP"
+            },
+            {
+              "en": "Product Design",
+              "ru": "Продуктовый дизайн"
+            },
+            {
+              "en": "Packaging",
+              "ru": "Упаковка"
+            },
+            {
+              "en": "UX/UI Design",
+              "ru": "UX/UI"
+            }
+          ],
+          "_i0": 74,
+          "_n": 4
+        },
+        {
+          "id": "manufacturing",
+          "en": "Manufacturing",
+          "ru": "Производство",
+          "touchpoints": [
+            {
+              "en": "Supply Chain",
+              "ru": "Цепочка поставок"
+            },
+            {
+              "en": "Quality Control",
+              "ru": "Контроль качества"
+            },
+            {
+              "en": "Ethical Sourcing",
+              "ru": "Этичные поставки"
+            }
+          ],
+          "_i0": 78,
+          "_n": 3
+        }
+      ],
+      "_i0": 72,
+      "_n": 9
+    }
+  ]
+}

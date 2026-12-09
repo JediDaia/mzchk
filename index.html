@@ -8,6 +8,7 @@
   <meta name="description" content="Brand × AI × Finance. Строю бренды, репутацию и коммуникации, которым доверяют." />
   <link rel="icon" href="assets/img/monogram.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/cases.css" />
 </head>
 <body>
   <div id="app" class="app mode-chat">
@@ -470,66 +471,16 @@
       </section>
 
       <!-- 3. Кейсы -->
-      <section class="port" id="sec-port" aria-labelledby="port-title">
+      <section class="port cases" id="sec-port" aria-labelledby="port-title">
         <div class="wrap">
-          <p class="kicker" id="port-title">Кейсы</p>
-          <div class="rows" id="rows">
-            <article class="row" tabindex="0">
-              <div class="row-fig"><p class="row-num">300 млн</p><span class="row-unit">охват</span></div>
-              <div class="row-main">
-                <div class="row-copy">
-                  <h3 class="row-name">Apple Music × Скриптонит</h3>
-                  <p class="row-sub">1 млн новых MAU · +50% стриминговая выручка лейбла</p>
-                </div>
-                <div class="row-preview" aria-hidden="true"><div class="preview-box"><span>Превью</span></div></div>
-              </div>
-              <p class="row-cat">Кампания</p>
-            </article>
-            <article class="row" tabindex="0">
-              <div class="row-fig"><p class="row-num">400%</p><span class="row-unit">ROAS</span></div>
-              <div class="row-main">
-                <div class="row-copy">
-                  <h3 class="row-name">IC3PEAK в Стамбуле</h3>
-                  <p class="row-sub">5 млн медиаохват · 700 зрителей</p>
-                </div>
-                <div class="row-preview" aria-hidden="true"><div class="preview-box"><span>Превью</span></div></div>
-              </div>
-              <p class="row-cat">Перформанс</p>
-            </article>
-            <article class="row" tabindex="0">
-              <div class="row-fig"><p class="row-num">+640%</p><span class="row-unit">стримы</span></div>
-              <div class="row-main">
-                <div class="row-copy">
-                  <h3 class="row-name">Минаева</h3>
-                  <p class="row-sub">Шорт-лист Forbes 30 Under 30</p>
-                </div>
-                <div class="row-preview" aria-hidden="true"><div class="preview-box"><span>Превью</span></div></div>
-              </div>
-              <p class="row-cat">Артист</p>
-            </article>
-            <article class="row" tabindex="0">
-              <div class="row-fig"><p class="row-num">$1 млн</p><span class="row-unit">sold out</span></div>
-              <div class="row-main">
-                <div class="row-copy">
-                  <h3 class="row-name">Project Hive · P2E NFT</h3>
-                  <p class="row-sub">Художник из Love, Death &amp; Robots · 85% коллекции до сих пор у держателей</p>
-                </div>
-                <div class="row-preview" aria-hidden="true"><div class="preview-box"><span>Превью</span></div></div>
-              </div>
-              <p class="row-cat">Запуск</p>
-            </article>
-            <article class="row" tabindex="0">
-              <div class="row-fig"><p class="row-num">3 233</p><span class="row-unit">лида-эксперта</span></div>
-              <div class="row-main">
-                <div class="row-copy">
-                  <h3 class="row-name">Международный CV/ML-саммит</h3>
-                  <p class="row-sub">1 500 участников</p>
-                </div>
-                <div class="row-preview" aria-hidden="true"><div class="preview-box"><span>Превью</span></div></div>
-              </div>
-              <p class="row-cat">Ивент</p>
-            </article>
+          <div class="cases-head">
+            <div>
+              <p class="kicker" id="port-title">Кейсы</p>
+              <h2 class="cases-h">Бренды, запуски<br />и системы</h2>
+            </div>
+            <p class="cases-count"><b>15</b> проектов</p>
           </div>
+          <div class="grid" id="cases-grid"></div>
         </div>
       </section>
 
@@ -572,8 +523,14 @@
     </main>
   </div>
 
+  <div class="modal case-modal" id="case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-backdrop" id="cm-backdrop"></div>
+    <article class="cm-panel" id="cm-panel"></article>
+  </div>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
   <script src="js/card.js"></script>
+  <script src="js/cases-data.js"></script>
+  <script src="js/cases.js"></script>
 </body>
 </html>

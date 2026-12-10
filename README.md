@@ -1,41 +1,52 @@
-# MZCHK — прототип сайта (ч/б)
+# MZCHK business card — EN-first mockup (en-v1)
 
-Статический кликабельный прототип: переключатель «Чат | Визитка». Без бэкенда: ответы в чате скриптованные, заявки никуда не отправляются.
+Deployed to JediDaia/mzchk (Dec 10, 2026) after Eugene approved the EN card; this folder is the source.
 
-## Запуск
+## What changed vs the live site
+- **Card is the default and first tab** (toggle: `Card | Chat`). Chat is second.
+- **English is the main language** for everything on the card (wheel + panel, about, all 15 cases, agents log, contacts). Minimal `EN / RU` switch in the top bar. RU shows the current Russian texts unchanged. Default is always EN (no browser sniffing); the choice is saved in localStorage; `?lang=ru` forces a language.
+- **Chat tab = placeholder**: animated node/edge agent network (canvas) + a terminal-style agent log + "Chat is under development…" and two buttons.
+- The working chat lives on a separate hidden test page (see below).
 
-```bash
-python3 -m http.server 8765 --directory . --bind 127.0.0.1
+## Structure
 ```
+index.html              public page (card + chat placeholder)
+css/styles.css          shared (unchanged)   css/cases.css  shared (unchanged)
+css/site.css            NEW: language switch, chat placeholder
+js/i18n-dict.js         GENERATED: all UI/wheel-panel/log/terminal strings EN+RU
+js/i18n.js              EN|RU switch ([data-i18n], data-i18n-alt, data-i18n-aria)
+js/site.js              Card|Chat mode, wheel panel, agent log (re-renders on language change)
+js/cases-data.js        GENERATED: 15 cases, {num,img,logo,ru:{…},en:{…}}
+js/cases.js             cases grid + side panel/sheet, bilingual
+js/chat-placeholder.js  terminal typewriter + node/edge canvas
+tools/texts.py          SINGLE SOURCE of texts → run `python3 tools/texts.py`
+                        (regenerates js/i18n-dict.js, js/cases-data.js, texts-en.md)
+tools/build_wheel_i18n.py  builds EN + RU wheel SVGs from tools/wheel-data.json into index.html
+texts-en.md             all English texts for review
+lab/                    hidden chat test page (below)
+robots.txt              Disallow /mzchk/lab/ (only works at domain root, see below)
+shots/                  screenshots
+```
+Edit texts in `tools/texts.py`, then `python3 tools/texts.py && python3 tools/build_wheel_i18n.py`.
+Static screenshots: append `?still=1` (freezes typewriter/animations); `?mode=chat`, `?lang=ru`, `?case=N` also work.
 
-Открыть http://127.0.0.1:8765/
+## Chat placeholder links
+- `Message me` → https://t.me/muzychuke (personal Telegram, opens in a new tab).
+- The "Connect via MCP" button was removed; MCP is a teaser line (not a button): "Soon you'll be able to connect to my brain via MCP." / RU "Скоро к моему мозгу можно будет подключиться через MCP."
+- The top bar / contacts "Telegram" links still point to the channel t.me/mzchkcom.
+- Location line in About removed (EN and RU), nothing added instead.
 
-Query-параметры: `?mode=card` — сразу «Визитка»; `?preview=answer|solution|consult` — чат на нужном шаге диалога (старое `?preview=diagnosis` = solution).
-В консоли: `MZCHK_PROTO.setMode('card'|'chat')`, `MZCHK_PROTO.openChat(prefill)`, `MZCHK_PROTO.resetChat()`.
+## Chat test page (the real chat, kept working)
+- Path: `/mzchk/lab/` (`lab/index.html`). It is the previous full proto page: the real chat (RU) with its own `lab/js/app.js, data.js, card.js, cases.js` and `lab/llm/system-prompt.md`.
+- It shares `../css` and `../assets` with the public page, so design stays in sync; JS/LLM prompt are independent, so chat can be developed without touching the card.
+- Not linked from anywhere on the public site; `<meta name="robots" content="noindex, nofollow, noarchive">` (+ googlebot), a visible badge "LAB · chat test page · not public · noindex", title "MZCHK lab — chat test".
+- `robots.txt` disallows `/mzchk/lab/`, but on GitHub Pages the site lives under `/mzchk/` of `jedidaia.github.io`, so robots.txt there is NOT read; the meta noindex is the real protection. It is not secret (anyone with the URL can open it) — if needed later: unlisted custom path or a password gate.
+- Public Chat tab no longer loads the chat engine; the chat only runs in `lab/`.
+- When the chat is ready: copy `lab/js/app.js` logic into the public Chat tab (or swap the placeholder in `#view-chat`) and remove the lab page.
 
-## Структура
+## Local preview
+`cd en-v1 && python3 -m http.server 8895` → http://127.0.0.1:8895/ (lab: /lab/).
+Screenshots script: `/workspace/mzchk-sketches/tools/en-shots.js` (puppeteer-core).
 
-- `js/app.js` — чат (приветствие, свободный диалог → предварительное решение → мягкий призыв → карточка бесплатной консультации 30 мин), переключатель режимов
-- `llm/system-prompt.md` — черновик системного промпта для модели; `loadSystemPrompt()` в `js/app.js` загружает его для `LLM_HOOK`
-- `js/data.js` — кейсы, пути диагностики, продукт (только реальные цифры)
-- `js/card.js` — колесо (hover/tap по сектору → кейсы справа), живой лог агентов
-- `tools/build_wheel.py` — генерирует инлайн-SVG колеса (v2, тёмная) и вставляет в `index.html` между `WHEEL:START/END`; данные в `tools/wheel-data.json`
-
-## Куда встраивать ИИ и лиды
-
-В `js/app.js` два помеченных места:
-
-- `LLM_HOOK` — вместо скрипта вызов модели
-- `TELEGRAM_LEAD_HOOK` — уведомление в Telegram при заявке или записи на консультацию
-
-Остаётся: ключ API модели, ссылка Cal.com, список продуктов, деплой. Превью в списке кейсов пока серые заглушки.
-
-## Обновление 08.12.2026
-
-- Чат открывается приветствием: фото, имя, заголовок, два абзаца о сервисе, 4 кнопки с типовыми задачами.
-- Чат работает как свободный ИИ (пока скрипт): ответ по делу, один уточняющий вопрос, предварительное решение «В чём проблема / План действий / Похожий опыт», мягкая кнопка «Разобрать с Евгением на консультации →», карточка «Бесплатная консультация 30 минут» (кнопка «Выбрать время» ведёт в t.me/mzchkcom, пока нет Cal.com).
-- Визитка: колесо на первом экране целиком помещается и не перекрывается колонкой кейсов; после колеса блок «Обо мне» с фото и био.
-
-## Обновление 09.12.2026
-
-- Визитка: блок «Кейсы» заменён сеткой из 15 кейсов (Garage Eight первым). `js/cases-data.js` — тексты (из /workspace/tilda-cases/cases-site-ru.md), `js/cases.js` — сетка и панель кейса, `css/cases.css` — стили, `assets/img/cases/` — ч/б обложки и логотип Garage Eight (с garage-eight.com).
+## Screenshots (shots/)
+01-card-en-desktop-top · 02-card-en-desktop-cases (+02b agents, 02c about) · 03-card-ru-desktop-top · 04-chat-placeholder-desktop · 05-card-en-mobile (full length, 390; 05b top) · 06-chat-placeholder-mobile · 07-chat-lab-desktop · extras: 08 Garage Eight panel EN desktop, 09 RU cases, 10 Garage Eight RU, 11 RU mobile full, 12 Garage Eight EN mobile.

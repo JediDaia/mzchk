@@ -1,0 +1,3 @@
+# Note: only effective at the domain root; on GitHub Pages project sites rely on <meta name="robots" content="noindex"> in /lab/
+User-agent: *
+Disallow: /mzchk/lab/

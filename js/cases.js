@@ -1,4 +1,4 @@
-/* Раздел «Кейсы» в Визитке: сетка карточек + панель кейса. Данные: js/cases-data.js */
+/* Cases: grid + right-hand panel (desktop) / full-screen sheet (mobile). EN | RU. Data: js/cases-data.js */
 (function () {
   const C = window.MZ_CASES;
   const grid = document.getElementById("cases-grid");
@@ -10,44 +10,51 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const pad = (n) => String(n).padStart(2, "0");
   const scroller = () => document.getElementById("view-card");
+  const L = (c) => c[MZ.getLang()];
 
   function typeCover(c, big) {
     return `<img class="g8-logo" src="${c.logo}" alt="Garage Eight" />
-      <span class="ph-meta">${big ? "<span>SMM Team Lead</span>" : '<span class="ph-fig"><span><b>×4</b>охват</span><span><b>7×</b>ниже CPM</span></span>'}</span>`;
+      <span class="ph-meta">${big ? `<span>${MZ.t("g8.role")}</span>` : `<span class="ph-fig"><span><b>×4</b>${MZ.t("g8.reach")}</span><span><b>7×</b>${MZ.t("g8.cpm")}</span></span>`}</span>`;
   }
 
-  grid.innerHTML = C.map((c) => `
-    <button type="button" class="ccard" data-n="${c.num}" aria-label="${esc(c.title)}">
+  function renderGrid() {
+    grid.innerHTML = C.map((c) => {
+      const t = L(c);
+      return `
+    <button type="button" class="ccard" data-n="${c.num}" aria-label="${esc(t.title)}">
       <div class="ccard-media${c.img ? "" : " is-type"}">
         ${c.img ? `<img src="${c.img}" alt="" loading="lazy" />` : typeCover(c, false)}
         <span class="ccard-num">${pad(c.num)}</span>
       </div>
       <div class="ccard-body">
-        <h3 class="ccard-title">${esc(c.title)}</h3>
-        <p class="ccard-sub">${esc(c.sub)}</p>
-        <p class="ccard-tags">${c.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+        <h3 class="ccard-title">${esc(t.title)}</h3>
+        <p class="ccard-sub">${esc(t.sub)}</p>
+        <p class="ccard-tags">${t.tags.slice(0, 2).map((x) => `<span>${esc(x)}</span>`).join("")}</p>
       </div>
-    </button>`).join("");
+    </button>`;
+    }).join("");
+  }
 
   let current = null, lastFocus = null, savedTop = 0;
 
   function render(c) {
+    const t = L(c);
     panel.innerHTML = `
-      <button type="button" class="cm-close" aria-label="Закрыть">×</button>
+      <button type="button" class="cm-close" aria-label="${MZ.t("case.close")}">×</button>
       <aside class="cm-side">
         <div class="cm-cover${c.img ? "" : " is-type"}">${c.img ? `<img src="${c.img}" alt="" />` : typeCover(c, true)}</div>
-        <div class="cm-tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="cm-tags">${t.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
       </aside>
       <div class="cm-main">
-        <p class="kicker">Кейс ${pad(c.num)} / ${C.length}</p>
-        <h2 id="cm-title">${esc(c.title)}</h2>
-        <p class="cm-sub">${esc(c.sub)}</p>
-        <section class="cm-sec"><h3>Задача</h3><p>${esc(c.task)}</p></section>
-        <section class="cm-sec"><h3>Что сделал</h3><ul>${c.did.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
-        <section class="cm-sec cm-res"><h3>Результат</h3><ul>${c.res.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
+        <p class="kicker">${MZ.t("case.kicker")} ${pad(c.num)} / ${C.length}</p>
+        <h2 id="cm-title">${esc(t.title)}</h2>
+        <p class="cm-sub">${esc(t.sub)}</p>
+        <section class="cm-sec"><h3>${MZ.t("case.task")}</h3><p>${esc(t.task)}</p></section>
+        <section class="cm-sec"><h3>${MZ.t("case.did")}</h3><ul>${t.did.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
+        <section class="cm-sec cm-res"><h3>${MZ.t("case.res")}</h3><ul>${t.res.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
         <div class="cm-cta">
-          <button type="button" class="btn-primary" data-act="chat">Обсудить похожую задачу <span aria-hidden="true">→</span></button>
-          <button type="button" class="btn-outline" data-act="next">Следующий кейс</button>
+          <button type="button" class="btn-primary" data-act="chat">${MZ.t("case.cta")} <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn-outline" data-act="next">${MZ.t("case.next")}</button>
         </div>
       </div>`;
     panel.scrollTop = 0;
@@ -95,12 +102,15 @@
       const i = C.indexOf(current);
       open(C[(i + 1) % C.length].num);
     } else if (act.dataset.act === "chat") {
-      const t = current.title;
       close();
-      if (window.MZCHK_PROTO && window.MZCHK_PROTO.openChat) window.MZCHK_PROTO.openChat("Хочу обсудить задачу, похожую на кейс «" + t + "»");
+      if (window.MZ_SITE) MZ_SITE.setMode("chat");
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) close(); });
+  document.addEventListener("mz:lang", () => { renderGrid(); if (current) render(current); });
 
+  renderGrid();
   window.MZCHK_CASES = { open, close };
+  const q = new URLSearchParams(location.search).get("case");
+  if (q) document.addEventListener("DOMContentLoaded", () => setTimeout(() => open(+q), 0));
 })();

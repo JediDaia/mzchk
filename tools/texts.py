@@ -67,7 +67,7 @@ UI = {
  # chat placeholder
  'chat.back': ('Back to card', 'К визитке'),
  'case.back': ('Back', 'Назад'),
- 'hero.hint.m': ('Scroll or swipe: the ring turns', 'Листайте или свайпайте: кольцо вращается'),
+ 'hero.hint.m': ('Swipe the ring to turn it', 'Свайпните кольцо, чтобы повернуть'),
  'chat.kicker': ('Chat · in progress', 'Чат · в разработке'),
  'chat.title': ('Chat is under development.', 'Чат в разработке.'),
  'chat.sub': ('Meanwhile, you can message me directly.',

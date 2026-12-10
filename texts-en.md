@@ -47,7 +47,7 @@ Numbers are identical to RU; only formatting follows English conventions (3,233;
 ### Navigation (new)
 - `case.back`: Back
 - `chat.back`: Back to card
-- `hero.hint.m`: Scroll or swipe: the ring turns
+- `hero.hint.m`: Swipe the ring to turn it
 
 ### Chat placeholder
 - `chat.kicker`: Chat · in progress

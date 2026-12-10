@@ -92,15 +92,20 @@
     clearTimeout(activate._t);
     activate._t = setTimeout(() => { renderDept(id); panel.classList.remove("is-swapping"); }, 140);
   }
-  /* ---- mobile ring: driven by scroll / horizontal swipe (sticky stage) ---- */
+  /* ---- mobile ring: turned by a HORIZONTAL swipe/drag on the ring itself (momentum + snap).
+         Vertical swipes are left to the page (touch-action: pan-y + direction check). No scroll stage. ---- */
   const mq = matchMedia("(max-width: 860px)");
-  const hero = $("#sec-wheel");
   const dotsEl = $("#stage-dots");
   const countEl = $("#stage-count");
-  const stage = () => mq.matches;
-  let order = [], rots = [], stepPx = 400, lastP = -1;
+  const wheelBox = $("#hero-wheel");
+  const mobile = () => mq.matches;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let order = [], rots = [];
+  let idx = 0;          // active segment
+  let rot = 0;          // current rotation, degrees
+  let anim = 0;
 
-  function setupStage() {
+  function setupRing() {
     const wheels = $$("svg.wheel");
     wheels.forEach((w) => {
       if (w.querySelector(".spin")) return;
@@ -109,7 +114,6 @@
       [...w.children].filter((c) => c.matches(".dept, .rings")).forEach((c) => g.appendChild(c));
       w.insertBefore(g, w.firstChild);
     });
-    // angle of each department (circular mean of its slices)
     const w0 = wheels[0], ang = {};
     $$(".dept", w0).forEach((d) => {
       let sx = 0, sy = 0;
@@ -123,78 +127,132 @@
     order = Object.keys(ang).sort((x, y) => ((ang[x] - base + 360) % 360) - ((ang[y] - base + 360) % 360));
     rots = order.map((id) => -90 - (base + ((ang[id] - base + 360) % 360)));   // active slice goes to 12 o'clock
     dotsEl.innerHTML = order.map(() => "<i></i>").join("");
+    idx = 0; rot = rots[0];
+    syncUI();
   }
-  const heroTop = () => hero.getBoundingClientRect().top - card.getBoundingClientRect().top + card.scrollTop;
-  const smooth = (t) => t * t * (3 - 2 * t);
-
-  function layoutStage() {
-    const vh = card.clientHeight;
-    if (vh <= 0) return;
-    stepPx = Math.round(vh * 0.5);
-    document.documentElement.style.setProperty("--view-h", vh + "px");
-    document.documentElement.style.setProperty("--stage-h", vh + (order.length - 1) * stepPx + "px");
-  }
-  let raf = 0;
-  function updateStage(force) {
-    raf = 0;
-    if (!stage() || !order.length || card.hidden || stepPx <= 0) return;
-    const N = order.length;
-    const p = Math.max(0, Math.min(N - 1, (card.scrollTop - heroTop()) / stepPx));
-    if (!force && Math.abs(p - lastP) < 0.002) return;
-    lastP = p;
-    const i = Math.min(N - 2, Math.floor(p)), f = p - i;
-    const t = smooth(Math.max(0, Math.min(1, (f - 0.28) / 0.44)));
-    const rot = rots[i] + (rots[i + 1] - rots[i]) * t;
+  function draw() {
+    if (!mobile()) return;
     $$("svg.wheel .spin").forEach((g) => g.setAttribute("transform", `rotate(${rot.toFixed(2)} 1000 1000)`));
-    const k = Math.round(p);
+  }
+  // segment whose snap rotation is nearest to the current rotation
+  function nearestIdx(r) {
+    let best = 0, bd = Infinity;
+    rots.forEach((x, i) => { const d = Math.abs(x - r); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  function syncUI() {
+    const k = nearestIdx(rot);
+    if (k !== idx || !syncUI.init) { idx = k; syncUI.init = true; }
     activate(order[k]);
     [...dotsEl.children].forEach((d, n) => d.classList.toggle("is-on", n === k));
-    countEl.textContent = `0${k + 1} / 0${N}`;
+    countEl.textContent = `0${k + 1} / 0${order.length}`;
   }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(() => updateStage()); };
-  function goStep(k, instant) {
-    const top = heroTop() + k * stepPx;
-    card.scrollTo({ top, behavior: instant ? "auto" : "smooth" });
+  function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = 0; }
+  // animate rot -> target (ease-out), then settle
+  function animateTo(target, dur) {
+    stopAnim();
+    if (reduceMotion || dur <= 0) { rot = target; draw(); syncUI(); return; }
+    const from = rot, t0 = performance.now();
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      rot = from + (target - from) * ease(t);
+      draw(); syncUI();
+      if (t < 1) anim = requestAnimationFrame(step); else anim = 0;
+    };
+    anim = requestAnimationFrame(step);
   }
-  card.addEventListener("scroll", kick, { passive: true });
-  window.addEventListener("resize", () => { layoutStage(); updateStage(true); });
-  mq.addEventListener("change", () => { layoutStage(); if (stage()) updateStage(true); else $$("svg.wheel .spin").forEach((g) => g.removeAttribute("transform")); });
+  const loRot = () => Math.min(...rots), hiRot = () => Math.max(...rots);
+  const clampRot = (r) => Math.max(loRot(), Math.min(hiRot(), r));
+  function goTo(k, dur = 520) {
+    k = Math.max(0, Math.min(order.length - 1, k));
+    animateTo(rots[k], dur);
+  }
 
-  // horizontal swipe on the ring scrubs the same scroll position
-  const wheelBox = $("#hero-wheel");
-  let drag = null;
+  /* ----- gestures ----- */
+  let g = null, suppressClick = false;
+  const center = () => { const r = wheelBox.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, rad: r.width / 2 }; };
+  const angleOf = (e, c) => (Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180) / Math.PI;
+  const norm = (d) => { while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
+
   wheelBox.addEventListener("pointerdown", (e) => {
-    if (!stage() || e.pointerType === "mouse" && e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, top: card.scrollTop, on: false, id: e.pointerId };
+    if (!mobile() || (e.pointerType === "mouse" && e.button !== 0)) return;
+    stopAnim();
+    const c = center();
+    const dist = Math.hypot(e.clientX - c.x, e.clientY - c.y);
+    g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, c, mode: null, rot0: rot,
+          a0: angleOf(e, c), lastA: null, samples: [{ t: performance.now(), r: rot }] };
   });
-  wheelBox.addEventListener("pointermove", (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      drag.on = true; card.style.scrollBehavior = "auto"; try { wheelBox.setPointerCapture(drag.id); } catch (_) {}
+  wheelBox.addEventListener("pointermove", (e) => {   // non-passive so a horizontal drag can block nothing unexpected
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+    if (!g.mode) {
+      if (Math.hypot(dx, dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+        g.mode = "h";
+        try { wheelBox.setPointerCapture(g.id); } catch (_) {}
+        g.a0 = angleOf(e, g.c); g.rot0 = rot;
+      } else {
+        g.mode = "v";                          // vertical: let the page scroll
+        return;
+      }
     }
-    if (drag.on) card.scrollTop = drag.top - dx * (stepPx / 150);
+    if (g.mode !== "h") return;
+    if (e.cancelable) e.preventDefault();
+    // follow the finger around the centre; near the hub use horizontal travel instead
+    const dist = Math.hypot(e.clientX - g.c.x, e.clientY - g.c.y);
+    const delta = dist > g.c.rad * 0.2 ? norm(angleOf(e, g.c) - g.a0) : -dx * 0.45;
+    rot = clampRot(g.rot0 + delta);
+    draw(); syncUI();
+    const now = performance.now();
+    g.samples.push({ t: now, r: rot });
+    if (g.samples.length > 6) g.samples.shift();
   });
-  const endDrag = () => {
-    if (!drag) return;
-    const was = drag.on; drag = null;
-    if (was) {
-      card.style.scrollBehavior = "";
-      const k = Math.round(Math.max(0, Math.min(order.length - 1, (card.scrollTop - heroTop()) / stepPx)));
-      goStep(k);
-    }
+  const endGesture = (e) => {
+    if (!g || (e && e.pointerId !== g.id)) return;
+    const was = g.mode; g_end(was);
   };
-  ["pointerup", "pointercancel"].forEach((ev) => wheelBox.addEventListener(ev, endDrag));
+  function g_end(was) {
+    const gg = g; g = null;
+    if (was !== "h") return;
+    suppressClick = true; setTimeout(() => (suppressClick = false), 350);
+    // velocity (deg/ms) from recent samples
+    let v = 0;
+    const s = gg.samples;
+    if (s.length >= 2) {
+      const a = s[0], b = s[s.length - 1];
+      if (b.t - a.t > 0 && performance.now() - b.t < 90) v = (b.r - a.r) / (b.t - a.t);
+    }
+    // momentum: project forward, then snap to nearest segment
+    const projected = clampRot(rot + v * 180);
+    let k = nearestIdx(projected);
+    // guarantee progress of at least one segment on a quick flick if projection didn't pass the midpoint
+    goTo(k, 560);
+  }
+  ["pointerup", "pointercancel"].forEach((ev) => wheelBox.addEventListener(ev, endGesture));
 
-  $$(".wheel .dept").forEach((g) => {
-    g.addEventListener("pointerenter", () => { if (!stage()) activate(g.dataset.dept); });
-    g.addEventListener("click", () => { if (stage()) goStep(order.indexOf(g.dataset.dept)); else activate(g.dataset.dept); });
-    g.addEventListener("focus", () => { if (!stage()) activate(g.dataset.dept); });
-    g.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (stage()) goStep(order.indexOf(g.dataset.dept)); else activate(g.dataset.dept); }
+  $("#ring-prev").addEventListener("click", () => goTo(nearestIdx(rot) - 1));
+  $("#ring-next").addEventListener("click", () => goTo(nearestIdx(rot) + 1));
+
+  $$(".wheel .dept").forEach((d) => {
+    d.addEventListener("pointerenter", () => { if (!mobile()) activate(d.dataset.dept); });
+    d.addEventListener("click", () => {
+      if (!mobile()) return activate(d.dataset.dept);
+      if (suppressClick) return;
+      const k = order.indexOf(d.dataset.dept);
+      if (k >= 0) goTo(k);
+    });
+    d.addEventListener("focus", () => { if (!mobile()) activate(d.dataset.dept); });
+    d.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (mobile()) { const k = order.indexOf(d.dataset.dept); if (k >= 0) goTo(k); } else activate(d.dataset.dept); }
     });
   });
-  window.MZ_STAGE = { heroTop, goStep, update: () => updateStage(true), count: () => order.length, stepPx: () => stepPx };
+  mq.addEventListener("change", () => {
+    stopAnim();
+    if (mobile()) { rot = rots[idx]; draw(); syncUI(); }
+    else $$("svg.wheel .spin").forEach((sp) => sp.removeAttribute("transform"));
+  });
+  window.MZ_RING = { goTo, rot: () => rot, idx: () => nearestIdx(rot), order: () => order.slice(), rots: () => rots.slice() };
 
   /* ---------- agent run log ---------- */
   const logBody = $("#log-body");
@@ -276,10 +334,9 @@
   const q = new URLSearchParams(location.search);
   renderDept(active);
   $$(".wheel .dept").forEach((g) => g.classList.toggle("is-active", g.dataset.dept === active));
-  setupStage();
+  setupRing();
   document.addEventListener("DOMContentLoaded", () => {
     MZ.setLang(MZ.getLang(), false);
-    layoutStage(); updateStage(true);
     if (q.get("mode") === "chat" && !location.hash) setMode("chat", { push: false });
     else route();
   });

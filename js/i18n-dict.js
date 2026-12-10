@@ -178,8 +178,8 @@ window.MZ_I18N={
    "ru": "Назад"
   },
   "hero.hint.m": {
-   "en": "Scroll or swipe: the ring turns",
-   "ru": "Листайте или свайпайте: кольцо вращается"
+   "en": "Swipe the ring to turn it",
+   "ru": "Свайпните кольцо, чтобы повернуть"
   },
   "chat.kicker": {
    "en": "Chat · in progress",

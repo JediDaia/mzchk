@@ -65,6 +65,9 @@ UI = {
  # contacts
  'contacts.cta': ('Discuss a task', 'Обсудить задачу в чате'),
  # chat placeholder
+ 'chat.back': ('Back to card', 'К визитке'),
+ 'case.back': ('Back', 'Назад'),
+ 'hero.hint.m': ('Scroll or swipe: the ring turns', 'Листайте или свайпайте: кольцо вращается'),
  'chat.kicker': ('Chat · in progress', 'Чат · в разработке'),
  'chat.title': ('Chat is under development.', 'Чат в разработке.'),
  'chat.sub': ('Meanwhile, you can message me directly.',
@@ -318,6 +321,7 @@ def main():
            ('Cases block', ['cases.kicker', 'cases.h', 'cases.count', 'case.task', 'case.did', 'case.res', 'case.cta', 'case.next']),
            ('Agents', ['agents.kicker', 'agents.title', 'agents.lead', 'agents.fact', 'agents.cta']),
            ('Contacts', ['contacts.cta']),
+           ('Navigation (new)', ['case.back', 'chat.back', 'hero.hint.m']),
            ('Chat placeholder', ['chat.kicker', 'chat.title', 'chat.sub', 'chat.msg', 'chat.soon'])]
     strip = lambda s: re.sub(r'[ ]+', ' ', re.sub(r'<[^>]+>', '', s.replace('<br />', ' / ')).replace('&nbsp;', ' ')).strip()
     for name, keys in sec:

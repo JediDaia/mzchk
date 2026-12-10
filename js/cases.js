@@ -40,7 +40,10 @@
   function render(c) {
     const t = L(c);
     panel.innerHTML = `
-      <button type="button" class="cm-close" aria-label="${MZ.t("case.close")}">×</button>
+      <div class="cm-bar">
+        <button type="button" class="back-btn cm-back" data-act="back"><span class="back-arr" aria-hidden="true">←</span><span>${MZ.t("case.back")}</span></button>
+        <button type="button" class="cm-close" aria-label="${MZ.t("case.close")}">×</button>
+      </div>
       <aside class="cm-side">
         <div class="cm-cover${c.img ? "" : " is-type"}">${c.img ? `<img src="${c.img}" alt="" />` : typeCover(c, true)}</div>
         <div class="cm-tags">${t.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
@@ -60,7 +63,8 @@
     panel.scrollTop = 0;
   }
 
-  function open(n, trigger) {
+  // UI only (used by the router)
+  function show(n, trigger) {
     const c = C.find((x) => x.num === n);
     if (!c) return;
     if (!current) {
@@ -71,10 +75,10 @@
     current = c;
     render(c);
     modal.hidden = false;
-    panel.querySelector(".cm-close").focus({ preventScroll: true });
+    panel.setAttribute("tabindex", "-1");
+    panel.focus({ preventScroll: true });
   }
-
-  function close() {
+  function hide() {
     if (!current) return;
     modal.hidden = true;
     current = null;
@@ -88,6 +92,16 @@
     }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
+  // user actions (touch history so the browser/system Back button works)
+  function open(n, trigger) {
+    const first = !current;
+    show(n, trigger);
+    if (first) MZ_NAV.push("#case-" + n); else MZ_NAV.replace("#case-" + n);
+  }
+  function close() {
+    if (!current) return;
+    MZ_NAV.back("#card", hide);
+  }
 
   grid.addEventListener("click", (e) => {
     const b = e.target.closest(".ccard");
@@ -96,13 +110,14 @@
   document.getElementById("cm-backdrop").addEventListener("click", close);
   panel.addEventListener("click", (e) => {
     if (e.target.closest(".cm-close")) return close();
+    if (e.target.closest("[data-act=back]")) return close();
     const act = e.target.closest("[data-act]");
     if (!act || !current) return;
     if (act.dataset.act === "next") {
       const i = C.indexOf(current);
       open(C[(i + 1) % C.length].num);
     } else if (act.dataset.act === "chat") {
-      close();
+      hide();
       if (window.MZ_SITE) MZ_SITE.setMode("chat");
     }
   });
@@ -110,7 +125,7 @@
   document.addEventListener("mz:lang", () => { renderGrid(); if (current) render(current); });
 
   renderGrid();
-  window.MZCHK_CASES = { open, close };
+  window.MZCHK_CASES = { open, close, show, hide };
   const q = new URLSearchParams(location.search).get("case");
-  if (q) document.addEventListener("DOMContentLoaded", () => setTimeout(() => open(+q), 0));
+  if (q) document.addEventListener("DOMContentLoaded", () => setTimeout(() => show(+q), 0));
 })();

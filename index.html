@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/cases.css" />
   <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/fb.css" />
 </head>
 <body>
   <div id="app" class="app mode-card">
@@ -20,8 +21,8 @@
       </a>
 
       <div class="mode-toggle" role="tablist" data-i18n-aria="topbar.toggle" aria-label="Site mode">
-        <button type="button" class="mode-btn is-active" role="tab" id="tab-card" aria-selected="true" aria-controls="view-card" data-mode="card" data-i18n="tab.card">Card</button>
-        <button type="button" class="mode-btn" role="tab" id="tab-chat" aria-selected="false" aria-controls="view-chat" data-mode="chat" data-i18n="tab.chat">Chat</button>
+        <button type="button" class="mode-btn is-active" role="tab" id="tab-card" aria-selected="true" aria-controls="view-card" data-mode="card"><span data-i18n="tab.card">Card</span></button>
+        <button type="button" class="mode-btn" role="tab" id="tab-chat" aria-selected="false" aria-controls="view-chat" data-mode="chat"><span data-i18n="tab.chat">Chat</span></button>
       </div>
 
       <div class="topbar-right">
@@ -39,7 +40,9 @@
 
       <!-- 1. Wheel -->
       <section class="hero" id="sec-wheel" data-i18n-aria="hero.aria" aria-label="Brand wheel">
+        <div class="hero-sticky" id="hero-sticky">
         <div class="hero-wheel" id="hero-wheel">
+          <i class="wheel-ptr" aria-hidden="true"></i>
 <!-- WHEEL:START -->
 <svg class="wheel wheel-en" id="wheel-en" data-lang="en" viewBox="0 0 2000 2000" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Brand ecosystem wheel">
 <g class="dept" data-dept="emerging" tabindex="0" role="button" aria-label="Emerging">
@@ -798,12 +801,14 @@
 <!-- WHEEL:END -->
         </div>
         <div class="hero-panel" id="dept-panel" aria-live="polite">
-          <p class="kicker" data-i18n="hero.kicker">Evgeniy Muzychuk</p>
+          <p class="kicker kicker-row"><span data-i18n="hero.kicker">Evgeniy Muzychuk</span><span class="stage-count" id="stage-count" aria-hidden="true">01 / 06</span></p>
           <h2 class="dept-title" id="dept-title">Marketing</h2>
           <div class="dept-cases" id="dept-cases"></div>
           <button type="button" class="text-link" id="dept-chat"><span data-i18n="hero.link">Get in touch</span> <span aria-hidden="true">→</span></button>
         </div>
-        <p class="wheel-hint" aria-hidden="true" data-i18n="hero.hint">Pick a sector of the wheel</p>
+        <div class="stage-dots" id="stage-dots" aria-hidden="true"></div>
+        <p class="wheel-hint" aria-hidden="true"><span class="hint-ico">↕</span> <span data-i18n="hero.hint.m">Scroll or swipe: the ring turns</span></p>
+        </div><!-- /hero-sticky -->
       </section>
 
       <!-- 2. About -->
@@ -882,6 +887,7 @@
       <div class="cph-vignette" aria-hidden="true"></div>
       <div class="cph-inner">
         <div class="cph-copy">
+          <button type="button" class="back-btn cph-back" id="cph-back"><span class="back-arr" aria-hidden="true">←</span><span data-i18n="chat.back">Back to card</span></button>
           <p class="cph-kicker"><i class="dot"></i><span data-i18n="chat.kicker">Chat · in progress</span></p>
           <h1 class="cph-title" data-i18n="chat.title">Chat is under development.</h1>
           <p class="cph-sub" data-i18n="chat.sub">Meanwhile, you can message me directly.</p>

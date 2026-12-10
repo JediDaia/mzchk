@@ -169,6 +169,18 @@ window.MZ_I18N={
    "en": "Discuss a task",
    "ru": "Обсудить задачу в чате"
   },
+  "chat.back": {
+   "en": "Back to card",
+   "ru": "К визитке"
+  },
+  "case.back": {
+   "en": "Back",
+   "ru": "Назад"
+  },
+  "hero.hint.m": {
+   "en": "Scroll or swipe: the ring turns",
+   "ru": "Листайте или свайпайте: кольцо вращается"
+  },
   "chat.kicker": {
    "en": "Chat · in progress",
    "ru": "Чат · в разработке"

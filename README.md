@@ -1,6 +1,7 @@
 # MZCHK business card — EN-first mockup (en-v1)
 
 Deployed to JediDaia/mzchk (Dec 10, 2026) after Eugene approved the EN card; this folder is the source.
+Custom domain (Dec 10, 2026): https://mzchk.com/ (DNS at GoDaddy: A @ → GitHub Pages IPs, CNAME www → jedidaia.github.io).
 
 ## What changed vs the live site
 - **Card is the default and first tab** (toggle: `Card | Chat`). Chat is second.
@@ -24,7 +25,8 @@ tools/texts.py          SINGLE SOURCE of texts → run `python3 tools/texts.py`
 tools/build_wheel_i18n.py  builds EN + RU wheel SVGs from tools/wheel-data.json into index.html
 texts-en.md             all English texts for review
 lab/                    hidden chat test page (below)
-robots.txt              Disallow /mzchk/lab/ (only works at domain root, see below)
+robots.txt              Disallow /lab/ (custom domain mzchk.com, site at root)
+CNAME                   mzchk.com (GitHub Pages custom domain; keep on every deploy)
 shots/                  screenshots
 ```
 Edit texts in `tools/texts.py`, then `python3 tools/texts.py && python3 tools/build_wheel_i18n.py`.
@@ -37,10 +39,10 @@ Static screenshots: append `?still=1` (freezes typewriter/animations); `?mode=ch
 - Location line in About removed (EN and RU), nothing added instead.
 
 ## Chat test page (the real chat, kept working)
-- Path: `/mzchk/lab/` (`lab/index.html`). It is the previous full proto page: the real chat (RU) with its own `lab/js/app.js, data.js, card.js, cases.js` and `lab/llm/system-prompt.md`.
+- Path: `https://mzchk.com/lab/` (`lab/index.html`; old `https://jedidaia.github.io/mzchk/lab/` redirects there). It is the previous full proto page: the real chat (RU) with its own `lab/js/app.js, data.js, card.js, cases.js` and `lab/llm/system-prompt.md`.
 - It shares `../css` and `../assets` with the public page, so design stays in sync; JS/LLM prompt are independent, so chat can be developed without touching the card.
 - Not linked from anywhere on the public site; `<meta name="robots" content="noindex, nofollow, noarchive">` (+ googlebot), a visible badge "LAB · chat test page · not public · noindex", title "MZCHK lab — chat test".
-- `robots.txt` disallows `/mzchk/lab/`, but on GitHub Pages the site lives under `/mzchk/` of `jedidaia.github.io`, so robots.txt there is NOT read; the meta noindex is the real protection. It is not secret (anyone with the URL can open it) — if needed later: unlisted custom path or a password gate.
+- `robots.txt` disallows `/lab/` and now works, since the site is served at the root of mzchk.com; the meta noindex is the extra protection. It is not secret (anyone with the URL can open it) — if needed later: unlisted custom path or a password gate.
 - Public Chat tab no longer loads the chat engine; the chat only runs in `lab/`.
 - When the chat is ready: copy `lab/js/app.js` logic into the public Chat tab (or swap the placeholder in `#view-chat`) and remove the lab page.
 

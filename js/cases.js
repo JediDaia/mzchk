@@ -13,8 +13,16 @@
   const L = (c) => c[MZ.getLang()];
 
   function typeCover(c, big) {
-    return `<img class="g8-logo" src="${c.logo}" alt="Garage Eight" />
-      <span class="ph-meta">${big ? `<span>${MZ.t("g8.role")}</span>` : `<span class="ph-fig"><span><b>×4</b>${MZ.t("g8.reach")}</span><span><b>7×</b>${MZ.t("g8.cpm")}</span></span>`}</span>`;
+    const t = L(c);
+    const head = c.logo
+      ? `<img class="g8-logo" src="${c.logo}" alt="${esc(c.alt || "Garage Eight")}" />`
+      : `<span class="ph-big">${esc(c.wordmark || "")}</span>`;
+    const figs = (t.fig || []).map(([val, lbl]) => `<span><b>${esc(val)}</b>${esc(lbl)}</span>`).join("");
+    const meta = big
+      ? `<span>${esc(t.role || MZ.t("g8.role"))}</span>`
+      : `<span class="ph-fig">${figs}</span>`;
+    return `${head}
+      <span class="ph-meta">${meta}</span>`;
   }
 
   function renderGrid() {

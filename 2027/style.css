@@ -127,3 +127,13 @@ small,#hint{display:block;color:#8a0050;margin-top:10px;font-size:12px;font-weig
 .tgfoot{position:relative;z-index:3;text-align:center;padding:18px 12px 28px}
 .tgfoot a{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:15px;font-weight:600;text-decoration:none;padding:9px 20px;border:2px solid #fff;border-radius:24px;background:#ffffff1a;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .tgfoot a:hover{background:#ffffff33}
+
+/* кнопка полного прогноза в Telegram */
+.tgbot{grid-column:span 2;display:block;margin-top:20px;padding:16px 14px;border-radius:18px;text-align:center;text-decoration:none;
+ font:400 26px Lobster,cursive;color:#fff;background:linear-gradient(#5ad7ff,#1e96f0 55%,#0b6fd0);border:3px solid #fff200;
+ box-shadow:0 5px 0 #064a8f,0 0 18px #fff36b99;text-shadow:1px 2px 0 #064a8f;animation:tgbotpulse 1.8s ease-in-out infinite}
+.tgbot span{display:inline-block}
+.tgbot:hover{filter:brightness(1.08)}
+@keyframes tgbotpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media(max-width:800px){.tgbot{font-size:23px;padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.tgbot{animation:none}}

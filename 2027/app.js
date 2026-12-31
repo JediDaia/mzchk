@@ -465,6 +465,43 @@ async function render({name,sign,forecast,quote,stats}){
  return new File([blob],'2027.jpg',{type:'image/jpeg'});
 }
 
+
+// Ссылка на Telegram-бота с датой рождения и именем в start-параметре.
+// Формат совпадает с payload.py бота: заголовок 24 бита (режим, год-1900, месяц, день, длина имени),
+// затем имя по 6 бит на символ из алфавита ниже, затем base64url без «=». Не длиннее 64 символов.
+const BOT_USERNAME='mzchk2027_bot';
+const TG_ALPHABET="абвгдеёжзийклмнопрстуфхцчшщъыьэюя -'._abcdefghijklmnopqrstuvwxyz";
+function tgPayload(date,name){
+  const [d,m,y]=date.split('.').map(Number);
+  const bits=[];
+  const put=(v,w)=>{for(let k=w-1;k>=0;k--)bits.push((v>>k)&1);};
+  const clean=String(name||'').replace(/[’‘`]/g,"'").replace(/[—–]/g,'-').trim().replace(/\s+/g,' ');
+  const lower=clean.toLowerCase();
+  const chars=[...lower];
+  const packed=chars.length>0 && chars.length<=63 && chars.every(ch=>TG_ALPHABET.includes(ch));
+  const utf8=packed?null:new TextEncoder().encode(clean);
+  let mode=0, body=null;
+  if(packed){mode=0;}
+  else if(clean && utf8.length<=63){mode=1;}
+  const n=mode===0&&packed?chars.length:(mode===1?utf8.length:0);
+  put(mode,1);put(y-1900,8);put(m,4);put(d,5);put(packed||mode===1?n:0,6);
+  if(packed){for(const ch of chars)put(TG_ALPHABET.indexOf(ch),6);}
+  while(bits.length%8)bits.push(0);
+  const bytes=[];
+  for(let i=0;i<bits.length;i+=8){let v=0;for(let k=0;k<8;k++)v=(v<<1)|bits[i+k];bytes.push(v);}
+  if(mode===1)bytes.push(...utf8);
+  let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
+  let out=btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  if(out.length>64){
+    // имя не помещается: передаём только дату, бот спросит имя в чате
+    return tgPayload(date,'');
+  }
+  return out;
+}
+function tgBotLink(date,name){
+  return 'https://t.me/'+BOT_USERNAME+'?start='+tgPayload(date,name);
+}
+
 const form=document.querySelector('form');
 const dateField=$('date');
 dateField.addEventListener('input',()=>{
@@ -500,6 +537,7 @@ form.onsubmit=async e=>{
   try{
     [file]=await Promise.all([render(prediction),new Promise(done=>setTimeout(done,reduced?100:3650))]);
     $('download').href=$('postcard').src=URL.createObjectURL(file);
+    $('tgbot').href=tgBotLink(dateField.value,name);
     document.body.classList.remove('spinning');
     $('start').hidden=true;
     $('result').hidden=false;

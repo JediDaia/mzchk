@@ -3,35 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#03112a">
+<meta name="theme-color" content="#d6007f">
 <title>Колесо удачи ✦ Твой прогноз на 2027 год</title>
-<meta name="description" content="Крути колесо и получи новогоднюю открытку с личным предсказанием от кота-астролога.">
+<meta name="description" content="Крути колесо и получи блестящую новогоднюю открытку на 2027 год — год Красной Огненной Козы.">
 <meta property="og:title" content="Что тебе сулят звёзды в 2027 году?">
-<meta property="og:description" content="Кот-астролог уже всё рассчитал. Крути колесо удачи!">
-<meta property="og:image" content="https://mzchk.com/2027/cat.jpg">
+<meta property="og:description" content="Красная Огненная Коза уже всё рассчитала. Крути колесо удачи!">
+<meta property="og:image" content="https://mzchk.com/2027/og-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Блестящая красная коза, мандарины и шампанское — новогодняя открытка на 2027 год">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://mzchk.com/2027/">
-<link rel="icon" href="cat.jpg">
+<link rel="icon" href="goat.jpg">
+<link rel="preload" href="russo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lobster.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
 <body>
+<div class="fwd" aria-hidden="true"><span>↪</span> Переслано много раз</div>
+<div class="garland" aria-hidden="true"></div>
+<div class="sparkles" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <main id="start">
   <header>
-    <div class="label">Новогодняя лотерея · 2026</div>
-    <h1>Колесо <i>удачи</i></h1>
+    <div class="label">★ Новогодняя лотерея · 2027 ★</div>
+    <h1 class="wordart"><span data-text="Колесо">Колесо</span> <span class="wa2" data-text="удачи">удачи</span></h1>
+    <div class="ribbon">✦ Год Красной Огненной Козы ✦</div>
   </header>
   <div class="wheel" aria-hidden="true">
+    <div class="rays"></div>
     <svg id="ring" viewBox="-300 -300 600 600"></svg>
-    <img id="cat" alt="" src="cat.jpg">
+    <img id="cat" alt="" src="goat.jpg">
+    <div class="hub-ring"></div>
     <svg class="pin" viewBox="0 0 60 80">
       <defs><linearGradient id="gold"><stop stop-color="#ae6019"/><stop offset=".42" stop-color="#fff4ad"/><stop offset="1" stop-color="#d69735"/></linearGradient></defs>
-      <path d="M30 77 L5 36 Q-2 6 30 3 Q62 6 55 36Z" fill="#941020" stroke="url(#gold)" stroke-width="5"/>
-      <path d="M30 70 L9 34 Q5 11 30 7Z" fill="#f33432"/>
+      <path d="M30 77 L5 36 Q-2 6 30 3 Q62 6 55 36Z" fill="#ff1f8f" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M30 70 L9 34 Q5 11 30 7Z" fill="#ff5cc0"/>
       <circle cx="30" cy="27" r="13" fill="url(#gold)"/>
     </svg>
+    <div class="trail"></div>
   </div>
   <form autocomplete="off">
-    <p>Узнай, что звёзды приготовили для тебя<br>в <b>2027 году</b></p>
+    <p>★ Узнай, что звёзды приготовили для тебя<br>в <b>2027 году</b> 🎄</p>
     <label>Твоё имя
       <input id="name" placeholder="Например, Женя" maxlength="32" required autocapitalize="words">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0116 0v2"/></svg>
@@ -40,17 +55,23 @@
       <input id="date" placeholder="ДД.ММ.ГГГГ" inputmode="numeric" maxlength="10" required>
       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>
     </label>
-    <button id="spin" aria-live="polite">Крутить колесо</button>
+    <button id="spin" aria-live="polite"><span>✨ Крутить колесо ✨</span></button>
     <small>Имя и дата остаются на твоём устройстве</small>
     <div role="alert" id="error"></div>
   </form>
+  <div class="stickers" aria-hidden="true">
+    <span class="st s1">🍊</span><span class="st s2">✨</span><span class="st s3">🎁</span><span class="st s4">🍊</span><span class="st s5">⭐</span>
+  </div>
 </main>
 <section hidden id="result" aria-label="Твоя новогодняя открытка">
-  <img id="postcard" alt="">
+  <div class="cardwrap">
+    <img id="postcard" alt="">
+    <div class="burst" aria-hidden="true"></div>
+  </div>
   <div class="actions">
-    <button id="share">Поделиться</button>
-    <a id="download" download="2027.jpg">Скачать JPEG</a>
-    <button id="again">Создать ещё одну</button>
+    <button id="share">✉ Поделиться</button>
+    <a id="download" download="2027.jpg">⬇ Скачать JPEG</a>
+    <button id="again">★ Создать ещё одну</button>
     <span id="hint" role="status"></span>
   </div>
 </section>

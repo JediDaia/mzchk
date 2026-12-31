@@ -326,8 +326,6 @@ async function render({name,sign,forecast,quote,stats}){
  c.lineWidth=4;c.strokeStyle=v.frame[2];c.setLineDash([10,14]);c.strokeRect(48,48,984,1254);c.setLineDash([]);
 
  c.textAlign='center';
- rr(c,330,62,420,48,25);c.fillStyle='#ffffffee';c.fill();
- c.font='600 28px Mont, Arial';c.fillStyle='#5b5b5b';c.fillText('↪  Переслано много раз',540,96);
  const headlineLayer=document.createElement('canvas');
  headlineLayer.width=1080;headlineLayer.height=1350;
  const hc=headlineLayer.getContext('2d');

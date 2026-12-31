@@ -8,10 +8,6 @@ html{background:#c0007a;overflow-x:clip}
 body{margin:0;min-height:100svh;color:#fff;font:16px Mont,Arial,sans-serif;text-align:center;display:grid;place-items:center;overflow-x:clip;
  background:#d6007f url(kitsch-bg.jpg) center/cover no-repeat fixed}
 
-/* forwarded label */
-.fwd{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:5;background:#ffffffee;color:#5b5b5b;font-size:13px;padding:5px 14px;border-radius:20px;box-shadow:0 2px 6px #0004;white-space:nowrap}
-.fwd span{color:#8a8a8a;margin-right:4px}
-.fwd2{position:static;transform:none;display:inline-block;margin:0 auto 10px}
 
 /* garland of blinking bulbs */
 .garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:4;pointer-events:none;

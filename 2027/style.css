@@ -124,6 +124,6 @@ small,#hint{display:block;color:#8a0050;margin-top:10px;font-size:12px;font-weig
 @media(prefers-reduced-motion:reduce){#ring{transition:none}.garland,.garland:after,.sparkles,.rays,.bulb,.st,#spin,.trail{animation:none}#result.show #postcard{animation:none}}
 
 /* footer tg link */
-.tgfoot{position:relative;z-index:3;text-align:center;padding:22px 12px 30px}
-.tgfoot a{display:inline-block;background:linear-gradient(#ffffff,#ffe3f4);color:#c2167a;font-weight:700;font-size:15px;text-decoration:none;padding:9px 18px;border-radius:22px;border:2px solid #ffd21f;box-shadow:0 0 12px #ff4fd8aa,0 3px 0 #b0005e}
-.tgfoot a:hover{filter:brightness(1.08)}
+.tgfoot{position:relative;z-index:3;text-align:center;padding:18px 12px 26px}
+.tgfoot a{display:inline-flex;align-items:center;gap:6px;color:#ffffffcc;font-size:14px;text-decoration:none}
+.tgfoot a:hover{color:#fff}
